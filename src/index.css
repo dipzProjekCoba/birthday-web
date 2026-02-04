@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --maroon: #6d0f2b;
+  --rose: #b0174f;
+  --soft-rose: #ff8fb3;
+  --gold: #ffccd5;
+  --dark: #14070b;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(800px 400px at 20% 10%, rgba(176,23,79,.25), transparent),
+    radial-gradient(600px 300px at 80% 30%, rgba(255,143,179,.18), transparent),
+    linear-gradient(160deg, #14070b, #3a0a1b, #14070b);
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  overflow-x: hidden;
+}
+
+.glow {
+  text-shadow:
+    0 0 20px rgba(255,143,179,.6),
+    0 0 40px rgba(176,23,79,.4);
+}
+
+.bg-rose-animated {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(176,23,79,.08),
+    rgba(255,143,179,.04),
+    rgba(176,23,79,.08)
+  );
+  animation: drift 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-6%); }
+  100% { transform: translateX(0); }
+}
+
+.cursor-heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+}
+
+/* soften card edges & vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      80% 60% at 50% 40%,
+      transparent 0%,
+      rgba(20,7,11,0.6) 100%
+    );
+}
+/* subtle glow bleed */
+canvas {
+  filter: drop-shadow(0 0 30px rgba(255, 120, 160, 0.35));
+}
+
+.love-dots {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.love-dots::before,
+.love-dots::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 120, 170, 0.8);
+  box-shadow:
+    20vw 30vh rgba(255,120,170,.4),
+    40vw 70vh rgba(255,160,200,.6),
+    60vw 20vh rgba(255,100,150,.5),
+    80vw 50vh rgba(255,140,190,.7),
+    10vw 80vh rgba(255,120,170,.4),
+    90vw 10vh rgba(255,160,200,.6);
+  animation: floatDots 14s linear infinite;
+}
+
+.love-dots::after {
+  animation-duration: 20s;
+  opacity: 0.6;
+}
+
+@keyframes floatDots {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-120vh);
+  }
+}

@@ -1,0 +1,1 @@
+/// <reference path="./canvas-confetti.d.ts" />
